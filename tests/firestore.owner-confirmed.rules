@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /raspunsuri/{responseId} {
+
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'surveyVersion',
+          'submittedAt',
+          'answers'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'surveyVersion',
+          'submittedAt',
+          'answers',
+          'email'
+        ])
+
+        && request.resource.data.surveyVersion == '2.0'
+
+        && request.resource.data.submittedAt == request.time
+
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() > 0
+        && request.resource.data.answers.size() <= 20
+
+        && request.resource.data.get('email', '') is string
+        && request.resource.data.get('email', '').size() <= 254;
+
+      allow read, update, delete: if false;
+    }
+  }
+}

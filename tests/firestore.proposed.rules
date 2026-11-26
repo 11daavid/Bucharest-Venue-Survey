@@ -1,0 +1,26 @@
+// LOCAL TEST POLICY ONLY. Not an export of deployed rules. Never deployed automatically.
+// This minimal candidate validates the envelope, not every survey answer/branch.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /raspunsuri/{responseId} {
+      allow create: if responseId.matches('^[a-zA-Z0-9]{20}$')
+        && request.resource.data.keys().hasAll(['surveyVersion', 'submittedAt', 'answers'])
+        && request.resource.data.keys().hasOnly(['surveyVersion', 'submittedAt', 'answers', 'email'])
+        && request.resource.data.surveyVersion == '2.0'
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() >= 7
+        && request.resource.data.answers.size() <= 14
+        && (!('email' in request.resource.data)
+          || (request.resource.data.email is string
+            && request.resource.data.email.size() <= 254
+            && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')));
+      // Visitors must never download survey responses or the emails inside them.
+      allow get, list, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
