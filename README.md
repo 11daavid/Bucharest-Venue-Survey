@@ -36,15 +36,24 @@ Multi-layer verification suite covering unit logic, UI flows, and database secur
 
 ## Screenshots
 
-### Public Survey (Desktop & Mobile)
-| Landing Page | Conditional Question | Mobile Completion |
-| :---: | :---: | :---: |
-| ![Landing](docs/screenshots/MainPageLook.jpg) | ![Conditional](docs/screenshots/FunctionalityLook.jpg) | ![Mobile](docs/screenshots/WebMobileLook.png) |
+### Public Survey Flow (Desktop)
+| Landing Page | Single-Choice Question |
+| :---: | :---: |
+| ![Landing](docs/screenshots/MainPageLook.png) | ![Question](docs/screenshots/QuestionLook.png) |
 
-### Private Analytics Dashboard (`/admin`) & Database
-| Overview & KPIs | Question Breakdown | Firestore Schema |
-| :---: | :---: | :---: |
-| ![Admin Overview](docs/screenshots/AdminDashboardLook.png) | ![Questions](docs/screenshots/AdminDashboardLook2.png) | ![Firestore](docs/screenshots/FireBaseLook.png) |
+| Conditional Branching & Multi-Select | Optional Beta Email Opt-In |
+| :---: | :---: |
+| ![Conditional](docs/screenshots/FunctionalityLook.png) | ![Email Opt-In](docs/screenshots/EmailLook.png) |
+
+### Private Analytics Dashboard (`/admin`)
+| Overview & KPIs | Question Breakdown |
+| :---: | :---: |
+| ![Admin Overview](docs/screenshots/AdminDashboardLook.png) | ![Questions](docs/screenshots/AdminDashboardLook2.png) |
+
+### Mobile View
+<p align="center">
+  <img src="docs/screenshots/WebMobileLook.png" width="280" alt="Mobile Completion Screen" />
+</p>
 
 ---
 
